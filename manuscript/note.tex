@@ -1,0 +1,189 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,booktabs,array}
+\usepackage[margin=1in]{geometry}
+\usepackage[colorlinks=true,allcolors=blue]{hyperref}
+\usepackage{xurl}
+\hypersetup{pdftitle={A spectral answer to Li and Ganesh's row-bound question for perfectly balanced Latin rectangles},
+  pdfauthor={Haobo Ma; Wenlin Zhang},pdfsubject={Latin rectangles; CC BY 4.0}}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{conjecture}[theorem]{Conjecture}
+\newtheorem{example}[theorem]{Example}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\title{A spectral answer to Li and Ganesh's row-bound question for perfectly balanced Latin rectangles}
+\author{Haobo Ma\\\small ChronoAI Pte Ltd, Singapore
+\and Wenlin Zhang\\\small National University of Singapore\\
+\small ChronoAI Pte Ltd, Singapore}
+\date{28 November 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We answer the row-bound question of Li and Ganesh (arXiv:2611.06003v1,
+\S10, open problem~(5)): a perfectly balanced $k\times n$ Latin rectangle
+has $k\ge n/2$. The spectrum of the cuts in one row gives a stronger
+bound with leading coefficient $6/\pi^2$ in place of $1/2$, without the
+column condition. A separate column argument gives positive lower bounds on
+imbalance for the three eight-column sizes in their open problem~(1).
+\end{abstract}
+
+\section{The row spectrum}
+In a $k\times n$ Latin rectangle, $1\le k\le n$, each row lists every
+symbol once, and no column repeats a symbol. Write $p_i(u)\in\{0,\ldots,n-1\}$
+for the position of symbol $u$ in row $i$. Following \cite[\S2]{lg}, put
+\[
+d(u,v)=\sum_{i=1}^k |p_i(u)-p_i(v)|,\qquad
+D=\frac{k(n+1)}{3},\qquad I=\sum_{u<v}|d(u,v)-D|,
+\]
+where $u<v$ uses a fixed ordering. Perfect balance means $I=0$.
+For $n\ge2$, the value $D$ is forced by equidistance: in each row the
+mean distance over unordered pairs is $(n+1)/3$, by summing
+$\sum_{h=1}^{n-1}h(n-h)=n(n^2-1)/6$.
+Li and Ganesh \cite[Remark~9]{lg} record the earlier bound
+$k\ge6-18/(n+1)$ of D\'iaz, Le Bras and Gomes \cite[\S2.1]{diaz},
+and derive $k=\Omega(n/\log n)$ from Alon and Pudl\'ak's general
+$\ell_1$ equilateral-set bound \cite[Theorem~1.3]{ap}.
+Without the column condition, the position vectors form a Latin hypercube
+design. Exact equidistance differs from asymptotic maximin optimality:
+\cite[Corollary~2]{yuan} gives families with $n$ runs and $n/2$ factors
+whose minimum distance asymptotically approaches the mean, but is not
+equal to it.
+
+\begin{theorem}\label{thm:row}
+Suppose $1\le k\le n$, each row is a permutation, and $I=0$. Then
+$k\ge n/2$. For $n\ge3$ set
+\[
+\lambda_+=\frac{1}{1-\cos(\pi/n)},\qquad
+\lambda_-=\frac{1}{1+\cos(\pi/n)}.
+\]
+Then
+\begin{equation}\label{eq:spectral}
+k\ \ge\ \frac{\lambda_+-\lambda_-}{(n+1)/3-\lambda_-}
+\ >\ \frac{3(n^2+1)}{5(n+1)}.
+\end{equation}
+The first lower bound in \eqref{eq:spectral} is $(6/\pi^2)n+O(1)$.
+\end{theorem}
+
+\begin{proof}
+The assertion for $n=1,2$ follows from $k\ge1$. For $n\ge3$ work on the
+space $H$ of real symbol weights with sum zero. For one row $p$ and a cut
+$1\le t<n$, let $b_t$ be the indicator of $p(u)<t$ minus the constant $t/n$.
+On $H$ we have
+\[
+-\sum_{u,v} a_u a_v |p(u)-p(v)|
+  =2\sum_{t=1}^{n-1}\langle a,b_t\rangle^2=\langle a,A_p a\rangle,
+\qquad A_p=2\sum_{t=1}^{n-1} b_t b_t^{\mathsf T}.
+\]
+Indeed, a cut contributes across the two sides only; the sums of the
+weights on those sides are opposites. The Gram matrix of the $b_t$ has
+entries $G_{st}=\min(s,t)-st/n$. This matrix is the inverse of the matrix
+with diagonal $2$ and neighboring entries $-1$: the second difference
+$2G_{st}-G_{s,t-1}-G_{s,t+1}$ is $1$ for $s=t$ and $0$ otherwise, with
+zero boundary values at $t=0,n$. The sine vectors with entries
+$\sin(j\pi t/n)$, $j=1,\ldots,n-1$, give distinct eigenvalues
+$2-2\cos(j\pi/n)$ for that tridiagonal matrix, the nonzero path
+Laplacian spectrum \cite[after Lemma~10.18]{nica}. Since $G$ is invertible,
+the columns $b_t$ form a basis of $H$; the matrix of $A_p$ in that basis
+is $2G$. Thus $\lambda_+$ and $\lambda_-$ are its largest and smallest
+eigenvalues for every row $p$.
+
+If $I=0$, the sum of the row forms on $H$ is $D\lVert a\rVert^2$.
+Indeed $-\sum_{u\ne v}a_u a_v=\lVert a\rVert^2$. Evaluate this sum on a
+unit top eigenvector for the first row and use the least eigenvalue for
+each other row. This gives $D\ge\lambda_++(k-1)\lambda_-$, the first
+bound in \eqref{eq:spectral}; the denominator is positive since
+$\lambda_-\le 2/3$ and $(n+1)/3\ge 4/3$.
+
+For the comparison, take $a_u=2p_1(u)+1-n$. Then
+$\lVert a\rVert^2=n(n^2-1)/3$ and the cut sums are $-t(n-t)$.
+Power sums give $2\sum_{t=1}^{n-1}t^2(n-t)^2=n(n^4-1)/15$, so the
+Rayleigh quotient is $(n^2+1)/5$. Consequently
+$\lambda_+\ge(n^2+1)/5>(n+1)/3$ for $n\ge3$.
+The bound in \eqref{eq:spectral} is therefore strictly greater than
+$3\lambda_+/(n+1)$, which is at least $3(n^2+1)/(5(n+1))$.
+Subtracting $n/2$ from the latter gives
+$(n-2)(n-3)/(10(n+1))\ge0$. The leading coefficient follows from
+$1-\cos(\pi/n)=\pi^2/(2n^2)+O(n^{-4})$.
+\end{proof}
+
+\section{Missing columns and the eight-column cases}
+\begin{proposition}\label{prop:columns}
+If a perfectly balanced Latin rectangle has $n\ge2$ and $k<n$, then
+\[
+n-k\ge \frac{3(n-1)}{n+1}.
+\]
+For Latin rectangles of sizes $5\times8$, $6\times8$, and $7\times8$,
+respectively, the imbalance is at least $12$, $8$, and $12$.
+\end{proposition}
+
+\begin{proof}
+For each symbol $u$, let $M(u)$ be the set of columns missing $u$;
+by the column condition $|M(u)|=n-k$. Set $c_j=2j+1-n$ and
+$\mu=(n^2-1)/3$. For a position $j$, summing its distances to all
+positions gives $[c_j^2+n^2-1]/4$, and $\sum_j c_j^2=n\mu$.
+Hence the signed degree defect of $u$ is
+\begin{equation}\label{eq:defect}
+r_u:=\sum_{v\ne u}(d(u,v)-D)=\frac{(n-k)\mu-\sum_{j\in M(u)}c_j^2}{4}.
+\end{equation}
+When $I=0$, every $r_u=0$. A symbol missing from column $0$ exists
+since $k<n$, so $(n-k)\mu\ge c_0^2=(n-1)^2$.
+
+For $n=8$ and $k=5$ or $7$, $D=3k$ is odd. Partition the symbols by
+the parity of $\sum_i p_i(u)$. Each pair in one class has even $d(u,v)$,
+and contributes at least one to $I$. The sum of the within-class pair
+counts is minimized by a $4+4$ split and equals at least $12$.
+For $n=8,k=6$ each extreme column is missing two symbols, giving four
+extreme-column omissions. Here $(n-k)\mu=42$, an extreme column has
+$c_j^2=49$, and all columns have $c_j^2\ge1$. By \eqref{eq:defect}, a
+symbol with one extreme omission has $r_u\le-2$, and a symbol with two
+has $r_u=-14$. Thus the total negative degree defect in absolute value is
+at least $8$. The sum of all $r_u$ is zero by the mean distance identity,
+and $\sum_u |r_u|\le2I$ by the triangle inequality. Therefore $I\ge8$.
+\end{proof}
+
+These bounds exclude perfect balance at the three sizes in
+\cite[\S10, open problem~(1)]{lg}; they do not determine the three
+minimum imbalances. The corresponding upper bounds $30$, $24$, and $28$
+are recorded in \cite[Table~1]{vpr} and \cite[Table~1]{lg}.
+The bound in Theorem~\ref{thm:row} concerns equilateral
+sets from permutations, not arbitrary equilateral subsets of $\ell_1^k$.
+
+\paragraph{Verification scope.}
+In the \href{https://github.com/the-omega-institute/trureturing/blob/074df09ddbbef1843ddb383577bfaa827f753e36/D5/S3/Combinatorics/Latin/PerfectBalanceDimension.lean#L245}{pinned Lean source},
+\texttt{PerfectBalanceDimension.result} proves $I=0\implies n\le2k$
+for Latin rectangles. The column-free strengthening in
+Theorem~\ref{thm:row} and the claims in Proposition~\ref{prop:columns}
+are written proofs.
+
+\begin{thebibliography}{6}
+\bibitem{lg} Zhengyu Li and Vijay Ganesh, \emph{How Unbalanced Must a Latin
+Rectangle Be?}, 2026. \href{https://arxiv.org/abs/2611.06003v1}{arXiv:2611.06003v1}.
+\bibitem{diaz} Mateo D\'iaz, Ronan Le Bras, and Carla P. Gomes,
+\emph{In Search of Balance: The Challenge of Generating Balanced Latin Rectangles},
+CPAIOR 2017, pp.~68--76. \href{https://doi.org/10.1007/978-3-319-59776-8_6}{doi:10.1007/978-3-319-59776-8\_6}.
+\bibitem{ap} Noga Alon and Pavel Pudl\'ak, \emph{Equilateral sets in $\ell_p^n$},
+Geom. Funct. Anal. 13 (2003), 467--482.
+\href{https://doi.org/10.1007/s00039-003-0418-7}{doi:10.1007/s00039-003-0418-7}.
+\bibitem{yuan} Ru Yuan, Yuhao Yin, Hongquan Xu, and Min-Qian Liu,
+\emph{A Construction Method for Maximin $L_1$-Distance Latin Hypercube Designs},
+Statistica Sinica 35 (2025), 249--272.
+\href{https://doi.org/10.5705/ss.202022.0263}{doi:10.5705/ss.202022.0263}.
+\bibitem{nica} Bogdan Nica, \emph{A Brief Introduction to Spectral Graph
+Theory}, 2016. \href{https://arxiv.org/abs/1609.08072v1}{arXiv:1609.08072v1}.
+\bibitem{vpr} Florentina Voboril, Vaidyanathan Peruvemba Ramaswamy,
+and Stefan Szeider, \emph{Balancing Latin Rectangles with LLM-Generated
+Streamliners}, CP 2025, LIPIcs 340, 36:1--36:17.
+\href{https://doi.org/10.4230/LIPIcs.CP.2025.36}{doi:10.4230/LIPIcs.CP.2025.36}.
+\end{thebibliography}
+
+\noindent\small License: \href{https://creativecommons.org/licenses/by/4.0/}{CC BY 4.0}.
+\end{document}

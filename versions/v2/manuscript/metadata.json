@@ -1,0 +1,15 @@
+{
+  "id": "li-ganesh-perfect-latin-dimension",
+  "revision": 2,
+  "problem_ids": ["li-ganesh-perfect-latin-dimension"],
+  "topic": "Spectral and missing-column bounds for balanced Latin rectangles",
+  "title": "A spectral answer to Li and Ganesh's row-bound question for perfectly balanced Latin rectangles",
+  "creators": [
+    {"name": "Haobo Ma", "affiliation": "ChronoAI Pte Ltd, Singapore"},
+    {"name": "Wenlin Zhang", "affiliation": "National University of Singapore; ChronoAI Pte Ltd, Singapore"}
+  ],
+  "abstract": "We answer the row-bound question of Li and Ganesh (arXiv:2611.06003v1, Section 10, open problem (5)): a perfectly balanced k-by-n Latin rectangle has k ≥ n/2. The spectrum of the cuts in one row gives a stronger bound with leading coefficient 6/π² in place of 1/2, without the column condition. A separate column argument gives positive lower bounds on imbalance for the three eight-column sizes in their open problem (1).",
+  "summary": "A written proof gives the spectral row bound under row bijectivity alone. A second written proof gives a missing-column obstruction and imbalance bounds 12, 8, and 12 for sizes 5-by-8, 6-by-8, and 7-by-8. PerfectBalanceDimension.result proves the n ≤ 2k bound for positive Latin rectangles.",
+  "license": "cc-by-4.0",
+  "evidence_url": "https://github.com/the-omega-institute/trureturing/blob/074df09ddbbef1843ddb383577bfaa827f753e36/D5/S3/Combinatorics/Latin/PerfectBalanceDimension.lean#L245"
+}
